@@ -1,4 +1,12 @@
-# BMI hírlevél — 2026/27 · 7. hét · 7. kiadás
+# BMI hírlevél és bécsi programajánló
+
+## Téli válogatás, 2026. december 3.
+
+Az aktuális magyar, német és angol weboldal, valamint a három Wix e-mail HTML-export azonos, sorrendben öt közelgő eseményt mutat. A BMI programjai: a Kicsi Svung két [Narnia-előadása](https://www.magyariskola.at/event-details/narnia-nyomaban), az [Adventi Bazár](https://www.magyariskola.at/event-details/adventi-bazar-2026) és a maMUT [Lola álomképei](https://www.magyariskola.at/event-details/lola-alomkepei-becsi-magyar-musical-tarsulat-mamut) című előadása. A két bécsi vendégprogram dátumát a [társszervező](https://www.dreizurdritten.at/2026/10/08/a-legcsinosabb-orias/) és a [Wiener Stadthalle](https://www.stadthalle.com/de/events/alle-events/51539/Gospel-Christmas) oldalán ellenőriztük. A Lola-plakát forrása a BMI hivatalos Wix eseményadata.
+
+A listából kikerültek a lejárt novemberi események és a telt házas december 3-i Mikulás-koncert. A webes lista bécsi idő szerint elrejti a már elkezdődött előadásokat, a két Narnia-időpontot külön kezeli, és az iskolai naptár linkje akkor is megmarad, ha nincs kiemelt program. Az e-mail HTML-fájlok változatlan elérési úton, JavaScript nélküli, kézi Wix-beemelésre szolgáló pillanatképek. Ez a frissítés nem küld ki hírlevelet és nem módosít címzettlistát. Az `archive/` korábbi kiadásai érintetlenek.
+
+## Korábbi szerkesztési napló · 2026/27 · 7. hét · 7. kiadás
 
 A Wix-hírlevélben használható reszponzív HTML-forrás: `index.html`.
 

@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Smoke-test published newsletter routes, crawl files, and entity schema."""
+import hashlib
 import json
+from pathlib import Path
 import re
 import time
 import xml.etree.ElementTree as ET
@@ -28,10 +30,32 @@ SCHOOL = "https://www.wikidata.org/wiki/Q141274560"
 MAGAZINE = "https://www.wikidata.org/wiki/Q142154314"
 FOUNDER = "https://www.wikidata.org/wiki/Q56391118"
 SITEMAP_NS = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+ROOT = Path(__file__).resolve().parents[1]
+EDITION_OPEN = "<!-- Winter 2026/27 event recommendations -->"
+EDITION_CLOSE = "<!-- /Winter 2026/27 event recommendations -->"
+EXPORTS = [
+    "/exports/bmi-hirlevel-wix-2026-10-18.html",
+    "/exports/bmi-hirlevel-wix-de-2026-10-18.html",
+    "/exports/bmi-hirlevel-wix-en-2026-10-18.html",
+]
+
+
+def check_expected_bytes(route, raw, expected):
+    if raw != expected:
+        raise DeploymentPending(f"{route}: published bytes do not match this revision")
+    return hashlib.sha256(raw).hexdigest()
+
+
+def check_edition(route, raw, source):
+    def event_section(value):
+        if EDITION_OPEN.encode() not in value or EDITION_CLOSE.encode() not in value:
+            raise DeploymentPending(f"{route}: current event list has not propagated")
+        return value.split(EDITION_OPEN.encode(), 1)[1].split(EDITION_CLOSE.encode(), 1)[0]
+    return check_expected_bytes(route, event_section(raw), event_section(source.read_bytes()))
 
 
 def request_resource(route):
-    request = Request(BASE + route, headers={"User-Agent": "BMI-Newsletter-Production-QA/1.0"})
+    request = Request(BASE + route, headers={"User-Agent": "BMI-Newsletter-Production-QA/1.0", "Cache-Control": "no-cache"})
     try:
         with urlopen(request, timeout=20) as response:
             if response.status != 200:
@@ -68,10 +92,26 @@ def audit():
         periodical = schema.get("mentions", {})
         if periodical.get("@type") != "Periodical" or periodical.get("sameAs") != MAGAZINE:
             raise DeploymentPending(f"{route}: Bécsi Szelet Periodical identity is missing")
-        founder = periodical.get("founder", {})
-        if founder.get("@type") != "Person" or founder.get("sameAs") != FOUNDER:
-            raise DeploymentPending(f"{route}: founder Wikidata identity is missing")
-        results.append({"route": route, "resolvedUrl": final_url, "htmlBytes": len(raw)})
+        founders = periodical.get("founder", [])
+        if not isinstance(founders, list) or not any(
+            row.get("@type") == "Person" and row.get("@id") == FOUNDER
+            and row.get("name") == "Bánhalmi Norbert" for row in founders
+        ) or not any(
+            row.get("@type") == "Person" and row.get("name") == "Kovács Attila" for row in founders
+        ):
+            raise DeploymentPending(f"{route}: documented magazine founders are missing")
+        events_sha = check_edition(route, raw, ROOT / route.strip("/") / "index.html")
+        results.append({"route": route, "resolvedUrl": final_url, "htmlBytes": len(raw), "eventSha256": events_sha})
+
+    exports = []
+    for route in EXPORTS:
+        _, content_type, raw = request_resource(route)
+        if "text/html" not in content_type or b"<script" in raw.lower():
+            raise ValueError(f"{route}: expected a script-free HTML email export")
+        exports.append({"route": route, "eventSha256": check_edition(route, raw, ROOT / route.lstrip("/"))})
+    runtime_route = "/assets/site.js?v=20261203"
+    _, _, runtime = request_resource(runtime_route)
+    runtime_sha = check_expected_bytes(runtime_route, runtime, (ROOT / "assets/site.js").read_bytes())
 
     robots_url, robots_type, robots_raw = request_resource("/robots.txt")
     robots = robots_raw.decode("utf-8")
@@ -95,6 +135,8 @@ def audit():
         "status": "PRODUCTION-VERIFIED",
         "site": BASE,
         "pages": results,
+        "exports": exports,
+        "runtimeSha256": runtime_sha,
         "robots": robots_url,
         "sitemap": sitemap_url,
     }), flush=True)
