@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Regression contract for the current 2026 BMI newsletter web pages and Wix email exports."""
+"""Regression contract for the current BMI newsletter web pages and Wix email exports."""
 from pathlib import Path
 import json
 import re
@@ -15,19 +15,25 @@ PAGES = {
     "exports/bmi-hirlevel-wix-en-2026-10-18.html": "en",
 }
 EVENT_LINKS = [
-    "https://kultpult.eu/jazzjatszoter-becsben-des-andrassal-es-zenesztarsaival/",
-    "https://www.magyariskola.at/event-details/ruhacsere-party-2026-osz",
-    "https://www.kozpontiszovetseg.at/event-details/koncz-zsuzsa-becs",
-    "https://www.magyariskola.at/event-details/taltos-dob-es-oromzene-schwedenplatz",
-    "https://www.magyariskola.at/event-details/becsi-magyar-mikulas",
-    "https://www.magyariskola.at/event-details/hangolodj-onmagadra",
-    "https://www.magyariskola.at/event-details/kicsi-svung-bemutatja-narnia-nyomaban",
+    "https://www.magyariskola.at/event-details/narnia-nyomaban",
     "https://lilarum.at/veranstaltungsreihe/a-legcsinosabb-orias/",
     "https://www.stadthalle.com/de/events/alle-events/51539/Gospel-Christmas",
     "https://www.magyariskola.at/event-details/adventi-bazar-2026",
+    "https://www.magyariskola.at/event-details/lola-alomkepei-becsi-magyar-musical-tarsulat-mamut"
 ]
-SECTION_OPEN = "<!-- Only requested Advent 2026 events -->"
-SECTION_CLOSE = "<!-- /Only requested Advent 2026 events -->"
+EVENT_SLOTS = [
+    "2026-12-06T17:00:00+01:00",
+    "2026-12-07T18:00:00+01:00",
+    "2026-12-08T15:30:00+01:00",
+    "2026-12-09T20:00:00+01:00",
+    "2026-12-13T15:00:00+01:00",
+    "2027-01-24T14:30:00+01:00"
+]
+REMOVED_EVENT_MARKERS = ("becsi-magyar-mikulas", "ruhacsere-party-2026-osz", "koncz-zsuzsa-becs",
+                         "jazzjatszoter-becsben", "taltos-dob-es-oromzene-schwedenplatz",
+                         "hangolodj-onmagadra", "kicsi-svung-bemutatja-narnia-nyomaban")
+SECTION_OPEN = "<!-- Winter 2026/27 event recommendations -->"
+SECTION_CLOSE = "<!-- /Winter 2026/27 event recommendations -->"
 
 for path, lang in PAGES.items():
     html = (ROOT / path).read_text(encoding="utf-8")
@@ -44,19 +50,9 @@ for path, lang in PAGES.items():
     assert 0 <= start < end, prefix + "missing event section boundaries"
     section = html[start:end]
     titles = re.findall(r"<h3[^>]*>(.*?)</h3>", section, re.S)
-    assert len(titles) == 10, prefix + "expected ten current event cards"
-    expected_title_patterns = [
-        r"(?i)jazz",
-        r"(?i)(ruhacsere|kleidertausch|clothes swap)",
-        r"(?i)(koncz|world turns|welt dreht)",
-        r"(?i)(táltos|taltos)",
-        r"(?i)hangolódj",
-        r"(?i)(mikulás|nikolaus|hungarian santa)",
-        r"(?i)narnia",
-        r"(?i)(óriás|riese|giant)",
-        r"(?i)gospel",
-        r"(?i)(bazár|basar|bazaar)",
-    ]
+    assert len(titles) == len(EVENT_LINKS), prefix + "expected five current event cards"
+    expected_title_patterns = [r"(?i)narnia", r"(?i)(óriás|riese|giant)", r"(?i)gospel",
+                               r"(?i)(bazár|basar|bazaar)", r"(?i)lola"]
     for position, (title, pattern) in enumerate(zip(titles, expected_title_patterns), start=1):
         assert re.search(pattern, title), prefix + f"chronological event order incorrect at card {position}: {title}"
     if is_export:
@@ -65,8 +61,14 @@ for path, lang in PAGES.items():
     assert "telapo-backstage-2025" not in html, prefix + "removed Santa recap still present"
     assert "https://shop.svung.at/show/8894" not in section, prefix + "past Puss in Boots event remains"
     assert "svung-8894" not in section, prefix + "past Puss event marker remains"
-    for url in EVENT_LINKS:
-        assert url in section, prefix + "missing event URL " + url
+    actual_links = re.findall(r'<a\b[^>]*\bhref="([^"]+)"', section)
+    assert actual_links == EVENT_LINKS, prefix + "wrong event links/order or duplicates"
+    assert not any(marker in section for marker in REMOVED_EVENT_MARKERS), prefix + "outdated event link"
+    assert '<meta name="newsletter-date" content="2026-12-03">' in html, prefix + "edition date mismatch"
+    assert 'https://static.wixstatic.com/media/cd3738_62e969d759cf4a52857771d3992a3e10~mv2.png' in section, prefix + "official Lola event poster missing"
+    if not is_export:
+        assert re.findall(r'<time datetime="([^"]+)"', section) == EVENT_SLOTS, prefix + "incorrect Vienna time slots"
+        assert 'assets/site.js?v=20261203' in html and 'event-calendar' in html, prefix + "expiry runtime or calendar fallback missing"
     assert ("december 9" in section.lower()
             or "9. Dezember" in section
             or "9 December" in section
@@ -101,15 +103,13 @@ for path, lang in PAGES.items():
         assert '.newsletter-shell a[href^="https://chat.whatsapp.com/"]{color:#FFFFFF!important' in html, prefix + "community CTA CSS contrast override missing"
         assert html.count('assets/brand/bmi-logo.webp') >= 1, prefix + "working BMI logo asset missing"
         assert 'assets/bmi-logo-272.png' not in html, prefix + "obsolete BMI logo path"
-        assert section.count('class="bmi-event-card"') == 10, prefix + "event cards have inconsistent wrappers"
-        assert section.count('background:#A61920;color:#FFFFFF;font:700 14px/1.4 system-ui') == 10, prefix + "not all program buttons have white-on-red inline styling"
-        assert section.count('aspect-ratio:auto;object-fit:contain;background:#FFFFFF') == 10, prefix + "event images must keep intrinsic image ratios"
+        assert section.count('class="bmi-event-card"') == len(EVENT_LINKS), prefix + "event cards have inconsistent wrappers"
+        assert section.count('background:#A61920;color:#FFFFFF;font:700 14px/1.4 system-ui') == len(EVENT_LINKS), prefix + "not all program buttons have white-on-red inline styling"
+        assert section.count('aspect-ratio:auto;object-fit:contain;background:#FFFFFF') == len(EVENT_LINKS), prefix + "event images must keep intrinsic image ratios"
         assert 'margin:12px 28px' not in section, prefix + "legacy non-tabular cards remain"
         assert 'aspect-ratio:1/1' not in section, prefix + "forced square event image ratio remains"
         assert 'object-fit:cover' not in section, prefix + "cropped event image remains"
         assert 'data-event="svung-8894"' not in section, prefix + "past SVUNG export card remains"
-        assert ('UTOLSÓ 50 JEGY' in section or 'LETZTEN 50 TICKETS' in section
-                or 'FINAL 50 TICKETS' in section), prefix + "Santa tickets notice missing"
         assert "IMG_7001.webp" not in section, prefix + "past puppet event image remains"
         assert 'rel="canonical"' in html, prefix + "canonical missing"
         assert 'hreflang="x-default"' in html, prefix + "hreflang missing"

@@ -470,8 +470,17 @@ button:focus-visible {
   box-shadow: 0 16px 34px rgba(53, 40, 32, 0.1);
 }
 
-.event[hidden] {
+.event[hidden],
+.event-date [hidden] {
   display: none;
+}
+.event-calendar {
+  margin: 20px 0 0;
+  font-size: .9rem;
+}
+.event-calendar a {
+  color: inherit;
+  text-underline-offset: .2em;
 }
 
 .event-media {
