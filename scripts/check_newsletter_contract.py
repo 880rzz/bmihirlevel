@@ -17,7 +17,6 @@ PAGES = {
 EVENT_LINKS = [
     "https://www.magyariskola.at/event-details/narnia-nyomaban",
     "https://lilarum.at/veranstaltungsreihe/a-legcsinosabb-orias/",
-    "https://www.stadthalle.com/de/events/alle-events/51539/Gospel-Christmas",
     "https://www.magyariskola.at/event-details/adventi-bazar-2026",
     "https://www.magyariskola.at/event-details/lola-alomkepei-becsi-magyar-musical-tarsulat-mamut"
 ]
@@ -25,7 +24,6 @@ EVENT_SLOTS = [
     "2026-12-06T17:00:00+01:00",
     "2026-12-07T18:00:00+01:00",
     "2026-12-08T15:30:00+01:00",
-    "2026-12-09T20:00:00+01:00",
     "2026-12-13T15:00:00+01:00",
     "2027-01-24T14:30:00+01:00"
 ]
@@ -50,8 +48,8 @@ for path, lang in PAGES.items():
     assert 0 <= start < end, prefix + "missing event section boundaries"
     section = html[start:end]
     titles = re.findall(r"<h3[^>]*>(.*?)</h3>", section, re.S)
-    assert len(titles) == len(EVENT_LINKS), prefix + "expected five current event cards"
-    expected_title_patterns = [r"(?i)narnia", r"(?i)(óriás|riese|giant)", r"(?i)gospel",
+    assert len(titles) == len(EVENT_LINKS), prefix + "unexpected current event card count"
+    expected_title_patterns = [r"(?i)narnia", r"(?i)(óriás|riese|giant)",
                                r"(?i)(bazár|basar|bazaar)", r"(?i)lola"]
     for position, (title, pattern) in enumerate(zip(titles, expected_title_patterns), start=1):
         assert re.search(pattern, title), prefix + f"chronological event order incorrect at card {position}: {title}"
@@ -69,10 +67,9 @@ for path, lang in PAGES.items():
     if not is_export:
         assert re.findall(r'<time datetime="([^"]+)"', section) == EVENT_SLOTS, prefix + "incorrect Vienna time slots"
         assert 'assets/site.js?v=20261203' in html and 'event-calendar' in html, prefix + "expiry runtime or calendar fallback missing"
-    assert ("december 9" in section.lower()
-            or "9. Dezember" in section
-            or "9 December" in section
-            or "december 9." in section.lower()), prefix + "Gospel date missing"
+    assert "gospel" not in html.lower(), prefix + "removed Gospel listing still present"
+    if path == "index.html":
+        assert html.index('id="becsi-szelet-title"') < html.index('id="magyar-foglalkozasok"') < html.index("</main>"), prefix + "Hungarian-language block must be last before the footer"
     assert 'id="kozosseg"' in html, prefix + "community section missing"
     assert '#101F33' not in html.upper(), prefix + "obsolete palette"
     if is_export:
