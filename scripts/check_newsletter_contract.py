@@ -32,6 +32,7 @@ REMOVED_EVENT_MARKERS = ("becsi-magyar-mikulas", "ruhacsere-party-2026-osz", "ko
                          "hangolodj-onmagadra", "kicsi-svung-bemutatja-narnia-nyomaban")
 SECTION_OPEN = "<!-- Winter 2026/27 event recommendations -->"
 SECTION_CLOSE = "<!-- /Winter 2026/27 event recommendations -->"
+MAMUT_ARTICLE = "https://www.becsinaplo.at/post/ahol-a-magyar-szo-dallamma-es-szinhazza-valik-a-becsi-magyar-musical-tarsulat-tortenete"
 
 for path, lang in PAGES.items():
     html = (ROOT / path).read_text(encoding="utf-8")
@@ -47,6 +48,11 @@ for path, lang in PAGES.items():
     start, end = html.find(SECTION_OPEN), html.find(SECTION_CLOSE)
     assert 0 <= start < end, prefix + "missing event section boundaries"
     section = html[start:end]
+    assert html.count('id="mamut-press-title"') == 1, prefix + "maMUT highlight missing or duplicated"
+    assert html.index('id="mamut-press-title"') < start, prefix + "maMUT highlight must precede the event listings"
+    assert f'cite="{MAMUT_ARTICLE}" lang="hu"' in html, prefix + "original quote source missing"
+    assert f'hreflang="hu" href="{MAMUT_ARTICLE}"' in html, prefix + "original article link missing"
+    assert "„Saját darabokkal és saját dalokkal dolgozunk.”" in html, prefix + "published quote missing"
     titles = re.findall(r"<h3[^>]*>(.*?)</h3>", section, re.S)
     assert len(titles) == len(EVENT_LINKS), prefix + "unexpected current event card count"
     expected_title_patterns = [r"(?i)narnia", r"(?i)(óriás|riese|giant)",
