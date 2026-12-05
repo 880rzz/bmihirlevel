@@ -47,23 +47,13 @@ def check_expected_bytes(route, raw, expected):
 
 
 def check_edition(route, raw, source):
+    if b"orf-rathaus" in raw or b"stories/3382528/" in raw:
+        raise DeploymentPending(f"{route}: removed ORF recap is still published")
     def event_section(value):
         if EDITION_OPEN.encode() not in value or EDITION_CLOSE.encode() not in value:
             raise DeploymentPending(f"{route}: current event list has not propagated")
         return value.split(EDITION_OPEN.encode(), 1)[1].split(EDITION_CLOSE.encode(), 1)[0]
-    source_bytes = source.read_bytes()
-    recap_start = b'<h2 id="orf-rathaus-title"'
-    recap_end = b"</p>"
-
-    def press_recap(value):
-        if recap_start not in value:
-            raise DeploymentPending(f"{route}: ORF recap has not propagated")
-        return value.split(recap_start, 1)[1].split(recap_end, 2)[:2]
-
-    if recap_start in source_bytes:
-        check_expected_bytes(route + " ORF recap", b"</p>".join(press_recap(raw)),
-                             b"</p>".join(press_recap(source_bytes)))
-    return check_expected_bytes(route, event_section(raw), event_section(source_bytes))
+    return check_expected_bytes(route, event_section(raw), event_section(source.read_bytes()))
 
 
 def request_resource(route):
