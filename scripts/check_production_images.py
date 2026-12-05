@@ -51,7 +51,19 @@ def check_edition(route, raw, source):
         if EDITION_OPEN.encode() not in value or EDITION_CLOSE.encode() not in value:
             raise DeploymentPending(f"{route}: current event list has not propagated")
         return value.split(EDITION_OPEN.encode(), 1)[1].split(EDITION_CLOSE.encode(), 1)[0]
-    return check_expected_bytes(route, event_section(raw), event_section(source.read_bytes()))
+    source_bytes = source.read_bytes()
+    recap_start = b'<h2 id="orf-rathaus-title"'
+    recap_end = b"</p>"
+
+    def press_recap(value):
+        if recap_start not in value:
+            raise DeploymentPending(f"{route}: ORF recap has not propagated")
+        return value.split(recap_start, 1)[1].split(recap_end, 2)[:2]
+
+    if recap_start in source_bytes:
+        check_expected_bytes(route + " ORF recap", b"</p>".join(press_recap(raw)),
+                             b"</p>".join(press_recap(source_bytes)))
+    return check_expected_bytes(route, event_section(raw), event_section(source_bytes))
 
 
 def request_resource(route):
