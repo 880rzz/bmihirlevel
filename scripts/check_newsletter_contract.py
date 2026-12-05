@@ -32,7 +32,6 @@ REMOVED_EVENT_MARKERS = ("becsi-magyar-mikulas", "ruhacsere-party-2026-osz", "ko
                          "hangolodj-onmagadra", "kicsi-svung-bemutatja-narnia-nyomaban")
 SECTION_OPEN = "<!-- Winter 2026/27 event recommendations -->"
 SECTION_CLOSE = "<!-- /Winter 2026/27 event recommendations -->"
-ORF_RECAP = "https://volksgruppen.orf.at/magyarok/stories/3382528/"
 MAMUT_ARTICLE = "https://www.becsinaplo.at/post/ahol-a-magyar-szo-dallamma-es-szinhazza-valik-a-becsi-magyar-musical-tarsulat-tortenete"
 
 for path, lang in PAGES.items():
@@ -49,11 +48,9 @@ for path, lang in PAGES.items():
     start, end = html.find(SECTION_OPEN), html.find(SECTION_CLOSE)
     assert 0 <= start < end, prefix + "missing event section boundaries"
     section = html[start:end]
+    assert "orf-rathaus" not in html and "stories/3382528/" not in html, prefix + "removed ORF recap remains"
     assert html.count('id="mamut-press-title"') == 1, prefix + "maMUT highlight missing or duplicated"
     assert html.index('id="mamut-press-title"') < start, prefix + "maMUT highlight must precede the event listings"
-    assert html.count('id="orf-rathaus-title"') == 1, prefix + "ORF recap missing or duplicated"
-    assert html.index('id="mamut-press-title"') < html.index('id="orf-rathaus-title"') < start, prefix + "ORF recap must follow maMUT and precede the upcoming events"
-    assert html.count(f'hreflang="hu" href="{ORF_RECAP}"') == 1, prefix + "missing direct ORF recap link"
     assert f'cite="{MAMUT_ARTICLE}" lang="hu"' in html, prefix + "original quote source missing"
     assert f'hreflang="hu" href="{MAMUT_ARTICLE}"' in html, prefix + "original article link missing"
     assert "„Saját darabokkal és saját dalokkal dolgozunk.”" in html, prefix + "published quote missing"
