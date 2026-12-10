@@ -18,6 +18,7 @@ EVENT_LINKS = [
     "https://www.magyariskola.at/event-details/narnia-nyomaban",
     "https://lilarum.at/veranstaltungsreihe/a-legcsinosabb-orias/",
     "https://www.magyariskola.at/event-details/adventi-bazar-2026",
+    "https://www.magyariskola.at/event-details/taltos-dob-es-oromzene-januar-10",
     "https://www.magyariskola.at/event-details/lola-alomkepei-becsi-magyar-musical-tarsulat-mamut"
 ]
 EVENT_SLOTS = [
@@ -25,6 +26,7 @@ EVENT_SLOTS = [
     "2026-12-07T18:00:00+01:00",
     "2026-12-08T15:30:00+01:00",
     "2026-12-13T15:00:00+01:00",
+    "2027-01-10T10:00:00+01:00",
     "2027-01-24T14:30:00+01:00"
 ]
 REMOVED_EVENT_MARKERS = ("becsi-magyar-mikulas", "ruhacsere-party-2026-osz", "koncz-zsuzsa-becs",
@@ -48,15 +50,15 @@ for path, lang in PAGES.items():
     start, end = html.find(SECTION_OPEN), html.find(SECTION_CLOSE)
     assert 0 <= start < end, prefix + "missing event section boundaries"
     section = html[start:end]
-    strip_id = 'id="taltos-dob"'
-    assert html.count(strip_id) == 1 and html.index(strip_id) > end, prefix + "Táltos dob belongs in a single lower strip, outside the programme list"
-    assert html.count('https://www.magyariskola.at/event-details/taltos-dob-es-oromzene-januar-10') == 1 and 'https://www.magyariskola.at/event-details/taltos-dob-es-oromzene-januar-10' not in section, prefix + "incorrect or duplicate Táltos dob registration link"
-    assert 'https://taltosdob.magyariskola.at/#info' in html[html.index(strip_id):], prefix + "evergreen Táltos dob link missing"
-    assert '10:00–12:30' in html[html.index(strip_id):], prefix + "Táltos dob hours missing"
-    if not is_export:
-        assert html.index("</main>") < html.index(strip_id) < html.index('<footer class="site-foot">'), prefix + "Táltos dob is not in the bottom band"
-        assert 'datetime="2027-01-10T10:00:00+01:00"' in html, prefix + "wrong Táltos dob start"
-        assert 'data-taltos-session-until="2027-01-10T12:30:00+01:00"' in html, prefix + "wrong Táltos dob expiry"
+    assert html.count('id="taltos-dob"') == section.count('id="taltos-dob"') == 1, prefix + "Táltos dob must appear only in the chronological programme list"
+    assert 'Permanent Táltos dob programme strip' not in html, prefix + "obsolete footer strip still present"
+    taltos = section.split('id="taltos-dob"', 1)[1]
+    taltos = taltos.split('</tr>' if is_export else '</article>', 1)[0]
+    assert '10:00–12:30' in taltos and 'Schwedenplatz 2.' in taltos, prefix + "Táltos dob date or venue missing"
+    if is_export:
+        assert 'b0aee1_c1d43997a27a42f79e7a3f876bc3e38b~mv2.png' in taltos, prefix + "original Wix poster missing"
+    else:
+        assert 'assets/events/taltos-dob.jpg' in taltos, prefix + "original web poster missing"
     assert "orf-rathaus" not in html and "stories/3382528/" not in html, prefix + "removed ORF recap remains"
     assert html.count('id="mamut-press-title"') == 1, prefix + "maMUT highlight missing or duplicated"
     assert html.index('id="mamut-press-title"') < start, prefix + "maMUT highlight must precede the event listings"
@@ -66,7 +68,7 @@ for path, lang in PAGES.items():
     titles = re.findall(r"<h3[^>]*>(.*?)</h3>", section, re.S)
     assert len(titles) == len(EVENT_LINKS), prefix + "unexpected current event card count"
     expected_title_patterns = [r"(?i)narnia", r"(?i)(óriás|riese|giant)",
-                               r"(?i)(bazár|basar|bazaar)", r"(?i)lola"]
+                               r"(?i)(bazár|basar|bazaar)", r"(?i)táltos", r"(?i)lola"]
     for position, (title, pattern) in enumerate(zip(titles, expected_title_patterns), start=1):
         assert re.search(pattern, title), prefix + f"chronological event order incorrect at card {position}: {title}"
     if is_export:
