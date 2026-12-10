@@ -6,6 +6,8 @@ Az aktuális magyar, német és angol weboldal, valamint a három Wix e-mail HTM
 
 A listából kikerültek a lejárt novemberi események és a telt házas december 3-i Mikulás-koncert. A webes lista bécsi idő szerint elrejti a már elkezdődött előadásokat, a két Narnia-időpontot külön kezeli, és az iskolai naptár linkje akkor is megmarad, ha nincs kiemelt program. Az e-mail HTML-fájlok változatlan elérési úton, JavaScript nélküli, kézi Wix-beemelésre szolgáló pillanatképek. Ez a frissítés nem küld ki hírlevelet és nem módosít címzettlistát. Az `archive/` korábbi kiadásai érintetlenek.
 
+A Táltos dob állandó alsó sávban, az eseménylista után szerepel mindhárom nyelven és Wix-exportban. A 2027. január 10-i, 10:00–12:30-as alkalom a hivatalos Wix-eseményre mutat. A webes sávból a lezárt alkalom eltűnik, de a Táltos dob programoldala továbbra is elérhető. A Wix-export dátumozott pillanatkép.
+
 ## Korábbi szerkesztési napló · 2026/27 · 7. hét · 7. kiadás
 
 A Wix-hírlevélben használható reszponzív HTML-forrás: `index.html`.
