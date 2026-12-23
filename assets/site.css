@@ -1079,3 +1079,135 @@ button:focus-visible {
 
 .holiday-issue #taltos-video { aspect-ratio: 1 / 1; scroll-margin-top: 20px; }
 .holiday-issue .holiday-deck strong:first-child { font-weight: 700; }
+
+/* Editorial refinement: a narrow reading measure and a consistent booking rail. */
+.holiday-issue {
+  --holiday-wine: #522531;
+  --holiday-ink: #3e312b;
+  --holiday-line: #dfc7a8;
+  --holiday-paper: #fffdf9;
+  --holiday-measure: 62ch;
+  --holiday-content: 930px;
+}
+.holiday-issue .masthead {
+  background: #fbf3e7;
+  background: radial-gradient(ellipse at 50% 0%, #fffdf8 0%, transparent 68%),
+    linear-gradient(132deg, #f8eddb, #fbf4eb 51%, #efe0d5);
+  padding-top: clamp(24px, 3.75vw, 46px);
+}
+.holiday-issue .holiday-ornament { margin-bottom: clamp(12px, 2vw, 19px); }
+.holiday-issue .masthead h1 {
+  max-width: 24ch;
+  margin-bottom: clamp(13px, 2vw, 20px);
+  font-size: clamp(29px, 4.2vw, 52px);
+  line-height: 1.12;
+  letter-spacing: -.033em;
+}
+.holiday-issue .holiday-deck { max-width: 48ch; font-size: clamp(16px, 1.7vw, 18px); line-height: 1.6; margin-bottom: 15px; }
+.holiday-issue .holiday-deck > strong:first-child { display: block; margin-bottom: 3px; }
+.holiday-issue .holiday-feature { margin-bottom: 10px; }
+.holiday-issue .skyline { max-width: 650px; opacity: .42; }
+.holiday-issue main { padding-block: clamp(28px, 5vw, 54px); }
+.holiday-issue main > section + section { margin-top: clamp(32px, 6vw, 66px); }
+.holiday-issue .holiday-article,
+.holiday-issue .holiday-event-card,
+.holiday-issue .holiday-press {
+  max-width: var(--holiday-content);
+  margin: 0 auto;
+}
+.holiday-issue .holiday-feature-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+  gap: clamp(22px, 4.4vw, 52px);
+  align-items: center;
+  background: var(--holiday-paper);
+  padding: clamp(14px, 3.3vw, 38px);
+  border: 1px solid var(--holiday-line);
+  border-radius: 12px;
+}
+.holiday-issue .holiday-poster { margin: 0; min-width: 0; }
+.holiday-issue .holiday-poster img { border-radius: 8px !important; }
+.holiday-issue .holiday-ticket-panel { min-width: 0; padding-block: 4px; }
+.holiday-issue .holiday-ticket-rule { width: 38px; height: 2px; background: #a98651; margin-bottom: 18px; }
+.holiday-issue .holiday-ticket-panel .event-date,
+.holiday-issue .holiday-event-text .event-date {
+  color: var(--holiday-wine);
+  font-size: clamp(15px, 2vw, 18px);
+  line-height: 1.4;
+  letter-spacing: 0;
+  margin: 0 0 7px;
+  padding: 0;
+  border: 0;
+}
+.holiday-issue .holiday-ticket-panel .event-loc { margin: 0; line-height: 1.58; }
+.holiday-issue .holiday-story {
+  max-width: var(--holiday-measure);
+  margin: clamp(28px, 5vw, 52px) auto 0;
+  color: var(--holiday-ink);
+  font-size: clamp(16px, 1.6vw, 18px);
+  line-height: 1.72;
+}
+.holiday-issue .holiday-story h2,
+.holiday-issue #taltos-title {
+  color: var(--holiday-wine);
+  margin: 0 0 clamp(16px, 2vw, 23px);
+  font: normal clamp(26px, 3vw, 35px)/1.18 Georgia, "Times New Roman", serif;
+  letter-spacing: -.018em;
+  text-wrap: balance;
+}
+.holiday-issue .holiday-story p { margin: 0 0 1em; }
+.holiday-issue .holiday-story p:last-child { margin-bottom: 0; }
+.holiday-issue .holiday-action { margin: 20px 0 0 !important; }
+.holiday-issue .event-cta {
+  display: inline-flex !important;
+  align-items: center;
+  min-height: 46px;
+  padding: 10px 20px !important;
+  border: 1px solid var(--holiday-wine);
+  border-radius: 5px;
+  line-height: 1.38;
+  letter-spacing: .01em;
+  text-decoration: none;
+  background: var(--holiday-wine);
+  color: #fff;
+  transition: background-color .15s, border-color .15s;
+}
+.holiday-issue .event-cta:hover { background: #713745 !important; border-color: #713745; }
+.holiday-issue .event-cta:focus-visible { outline: 2px solid #86632d; outline-offset: 3px; }
+.holiday-issue .holiday-event-card {
+  background: #f7ede3;
+  box-shadow: none;
+  padding: clamp(18px, 3.3vw, 38px);
+  border: 1px solid var(--holiday-line);
+  border-radius: 12px;
+}
+.holiday-issue .holiday-event-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+  gap: clamp(20px, 4.4vw, 52px);
+  align-items: center;
+}
+.holiday-issue .holiday-event-media { min-width: 0; }
+.holiday-issue #taltos-video { border-radius: 8px !important; }
+.holiday-issue .holiday-event-text { min-width: 0; color: var(--holiday-ink); line-height: 1.65; }
+.holiday-issue .holiday-event-text > p { line-height: 1.65 !important; }
+.holiday-issue .holiday-video-link { margin: 8px 0 0; line-height: 1.5; font-size: 14px; }
+.holiday-issue .holiday-press {
+  padding: clamp(20px, 4.1vw, 40px);
+  border: 1px solid var(--holiday-line);
+  border-top: 3px solid #a98651;
+  border-radius: 4px 4px 12px 12px;
+  background: var(--holiday-paper);
+  color: var(--holiday-ink);
+}
+.holiday-issue .holiday-press > * { max-width: var(--holiday-measure); }
+.holiday-issue .holiday-press > p { line-height: 1.65 !important; }
+@media (max-width: 670px) {
+  .holiday-issue main > section.wrap { padding-inline: clamp(14px, 4.8vw, 22px); }
+  .holiday-issue .holiday-feature-layout,
+  .holiday-issue .holiday-event-layout { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .holiday-issue .holiday-ticket-panel { padding: 4px 3px; }
+  .holiday-issue .holiday-ticket-rule { margin-bottom: 11px; }
+  .holiday-issue .holiday-story { padding-inline: 5px; }
+  .holiday-issue .holiday-action { margin-top: 16px !important; }
+}
