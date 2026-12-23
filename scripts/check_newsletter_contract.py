@@ -33,7 +33,7 @@ TALTOS = "https://www.magyariskola.at/event-details/taltos-dob-es-oromzene-janua
 TALTOS_POSTER = "https://static.wixstatic.com/media/b0aee1_c1d43997a27a42f79e7a3f876bc3e38b~mv2.png"
 POSTER = "https://static.wixstatic.com/media/cd3738_62e969d759cf4a52857771d3992a3e10~mv2.png"
 SCHOOL = "https://www.wikidata.org/wiki/Q141274560"
-CSS = "/assets/site.css?v=20261223-1"
+CSS = "/assets/site.css?v=20261223-2"
 
 
 def check_html(html, lang, is_export):
@@ -76,8 +76,14 @@ def check_html(html, lang, is_export):
         assert f'data-newsletter-browser="true" href="{LOCALE_URL[lang]}"' in html
         assert all(f'data-newsletter-locale="{target}"' in html for target in LANGS)
         assert 'role="presentation"' in html and '<!--[if mso]>' in html
+        assert html.count("line-height:23px;border:1px solid #522531;border-radius:5px") == 2
     else:
         assert 'class="holiday-issue"' in html and CSS.lstrip("/") in html
+        assert all(html.count(f'class="{name}"') == 1 for name in (
+            "holiday-feature-layout", "holiday-ticket-panel", "holiday-story",
+            "holiday-event-layout", "holiday-press",
+        ))
+        assert html.index(TICKETS) < html.index('id="invitation-title"')
         assert html.count('id="taltos-video"') == 1
         assert f'poster="{TALTOS_POSTER}"' in html
         assert re.search(r'<video id="taltos-video" controls playsinline preload="none"', html)
