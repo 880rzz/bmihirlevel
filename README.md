@@ -1,5 +1,11 @@
 # BMI hírlevél és bécsi programajánló
 
+## Ünnepi maMUT-kiadás · 2026. december 23.
+
+A [webes hírlevél](https://hirlevel.magyariskola.at/) magyar, német és angol változata a Lola Álomképei előadást és a január 10-i Táltos dob és örömzene programot ajánlja az eredeti plakátokkal és jegylinkekkel; a maMUT-ról szóló Bécsi Napló-cikk zárja. A Táltos Dob archívumban megőrzött saját bemutatóvideója a weben újra lejátszható; a Wix-exportok az előképről a lejátszóhoz vezetnek.
+
+A jelenlegi, kézzel beemelhető Wix HTML-exportok: [magyar](exports/bmi-hirlevel-wix-2026-12-23-mamut.html), [német](exports/bmi-hirlevel-wix-de-2026-12-23-mamut.html), [angol](exports/bmi-hirlevel-wix-en-2026-12-23-mamut.html). A korábbi fájlok változatlanok. A webes élesítés és az export elkészítése nem küld e-mailt.
+
 ## Téli válogatás, 2026. december 3.
 
 Az aktuális magyar, német és angol weboldal, valamint a három Wix e-mail HTML-export azonos, időrendben mutatja a meghirdetett programokat. A BMI programjai: a Kicsi Svung két [Narnia-előadása](https://www.magyariskola.at/event-details/narnia-nyomaban), az [Adventi Bazár](https://www.magyariskola.at/event-details/adventi-bazar-2026) és a maMUT [Lola álomképei](https://www.magyariskola.at/event-details/lola-alomkepei-becsi-magyar-musical-tarsulat-mamut) című előadása. A két bécsi vendégprogram dátumát a [társszervező](https://www.dreizurdritten.at/2026/10/08/a-legcsinosabb-orias/) és a [Wiener Stadthalle](https://www.stadthalle.com/de/events/alle-events/51539/Gospel-Christmas) oldalán ellenőriztük. A Lola-plakát forrása a BMI hivatalos Wix eseményadata.

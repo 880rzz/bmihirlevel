@@ -7,8 +7,6 @@ from pathlib import Path
 root = Path(__file__).resolve().parents[1]
 bmi = "https://www.magyariskola.at/#organization"
 fed = "https://www.kozpontiszovetseg.at/#organization"
-person = "https://www.wikidata.org/wiki/Q56391118"
-magazine = "https://www.becsiszelet.at/#periodical"
 for path, lang in (("index.html", "hu"), ("en/index.html", "en"), ("de/index.html", "de")):
     data = (root / path).read_text(encoding="utf-8")
     blocks = re.findall(r'<script type="application/ld\+json">([\s\S]*?)</script>', data)
@@ -18,11 +16,8 @@ for path, lang in (("index.html", "hu"), ("en/index.html", "en"), ("de/index.htm
     assert obj["publisher"]["@id"] == bmi
     assert obj["publisher"]["parentOrganization"]["@id"] == fed
     assert obj["isPartOf"]["publisher"]["@id"] == bmi
-    assert obj["mentions"]["@id"] == magazine
-    assert obj["mentions"]["publisher"]["@id"] == fed
-    founders = obj["mentions"]["founder"]
-    assert len(founders) == 2
-    assert any(x.get("@id") == person for x in founders)
-    assert any(x.get("name") == "Kovács Attila" for x in founders)
-    assert obj["mentions"]["subjectOf"]["@id"] == "https://okoszisztema.kozpontiszovetseg.at/forrasok/#catalog"
-print("PASS: HU/EN/DE newsletter entity IDs, publisher, project and magazine founders.")
+    assert obj["about"]["@id"] == bmi
+    # This edition discusses only the two holiday programme recommendations. Preserve the school/federation
+    # relationship without requiring older, unrelated magazine metadata.
+    assert "mentions" not in obj, f"{path}: unrelated magazine entity must stay out of this edition"
+print("PASS: HU/EN/DE newsletter school, publisher and federation entity IDs.")
