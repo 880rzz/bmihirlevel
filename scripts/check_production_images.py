@@ -29,7 +29,10 @@ def main():
     jobs.extend((BASE + source, source, "text/html", lang, True) for lang, source in EXPORT.items())
     jobs.extend(((BASE.rstrip("/") + CSS, "assets/site.css", "text/css", None, False),
                  (BASE + "robots.txt", "robots.txt", "text/plain", None, False),
-                 (BASE + "sitemap.xml", "sitemap.xml", "xml", None, False)))
+                 (BASE + "sitemap.xml", "sitemap.xml", "xml", None, False),
+                 (BASE + "koncert-utvonal/", "koncert-utvonal/index.html", "text/html", None, False),
+                 (BASE + "assets/brand/bmi-jubilee-logo.png", "assets/brand/bmi-jubilee-logo.png", "image/png", None, False),
+                 (BASE + "llms.txt", "llms.txt", "text/plain", None, False)))
     for attempt in range(12):
         try:
             with ThreadPoolExecutor(max_workers=9) as executor:

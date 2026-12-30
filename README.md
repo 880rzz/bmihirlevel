@@ -1,5 +1,9 @@
 # BMI hírlevél és bécsi programajánló
 
+## 40 éves jubileum · 1987–2027
+
+A 2027-es jubileumi év jelölése a három élő webes nyelvi változat és a három kézi Wix-export fejlécében, továbbá a koncertútvonal segédoldalon jelenik meg. Az iskola meglévő Wikidata és szervezeti azonosítóját a jubileum nem változtatja meg. A zöld-arany, átlátszó logó az [iskola nyilvános logótárában](https://www.magyariskola.at/logo) közzétett, 1536 × 1536 pixeles eredeti 192 × 192 pixeles, átlátszó optimalizált derivátuma. Eredeti SHA-256: `7ff3d820652cf79e4dd572e6e5238a76d786ce4a7bc51902dc7e9dbe1f90e928`. Az archívumok és korábbi exportok változatlanok, az élesítés nem küld e-mailt.
+
 ## Ünnepi maMUT-kiadás · 2026. december 23.
 
 A [webes hírlevél](https://hirlevel.magyariskola.at/) magyar, német és angol változata a Lola Álomképei előadást és a január 10-i Táltos dob és örömzene programot ajánlja az eredeti plakátokkal és jegylinkekkel; a maMUT-ról szóló Bécsi Napló-cikk zárja. A Táltos Dob archívumban megőrzött saját bemutatóvideója a weben újra lejátszható; a Wix-exportok az előképről a lejátszóhoz vezetnek.
