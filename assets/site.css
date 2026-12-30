@@ -1213,3 +1213,65 @@ button:focus-visible {
   .holiday-issue .holiday-story { padding-inline: 5px; }
   .holiday-issue .holiday-action { margin-top: 16px !important; }
 }
+
+/* Voluntary school support: web editions only; native disclosure, no payment or tracking script. */
+.bmi-support-menu {
+  position: fixed;
+  right: max(12px, env(safe-area-inset-right));
+  bottom: max(12px, env(safe-area-inset-bottom));
+  z-index: 80;
+  max-width: calc(100vw - 24px);
+  font-family: var(--sans);
+  font-size: 13px;
+  line-height: 1.45;
+  color: #164b46;
+}
+.bmi-support-menu > summary {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid #d5bd85;
+  border-radius: 999px;
+  background: #164b46;
+  color: #fffdf8;
+  font-weight: 650;
+  cursor: pointer;
+  list-style: none;
+  box-shadow: 0 3px 14px rgb(22 75 70 / 18%);
+  overflow-wrap: normal;
+  text-wrap: balance;
+}
+.bmi-support-menu > summary::-webkit-details-marker { display: none; }
+.bmi-support-menu > summary::after { content: "＋"; font-weight: 400; flex: none; }
+.bmi-support-menu[open] > summary::after { content: "−"; }
+.bmi-support-menu > summary:focus-visible { outline: 3px solid #bd9753; outline-offset: 3px; }
+.bmi-support-panel {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 8px);
+  width: min(280px, calc(100vw - 24px));
+  max-height: max(90px, calc(100dvh - 92px));
+  overflow-y: auto;
+  padding: 14px;
+  background: #fffdf8;
+  border: 1px solid #d5bd85;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgb(22 75 70 / 16%);
+}
+.bmi-support-panel p { margin: 0 0 10px; }
+.bmi-support-panel a {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: #164b46;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+.bmi-support-panel a:focus-visible { outline: 2px solid #164b46; outline-offset: 2px; }
+/* At the bottom of the page, keep the full footer accessible above the control. */
+body:has(.bmi-support-menu) .site-foot { padding-bottom: max(80px, calc(68px + env(safe-area-inset-bottom))); }
+@media print { .bmi-support-menu { display: none; } }

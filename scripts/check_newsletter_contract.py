@@ -33,7 +33,9 @@ TALTOS = "https://www.magyariskola.at/event-details/taltos-dob-es-oromzene-janua
 TALTOS_POSTER = "https://static.wixstatic.com/media/b0aee1_c1d43997a27a42f79e7a3f876bc3e38b~mv2.png"
 POSTER = "https://static.wixstatic.com/media/cd3738_62e969d759cf4a52857771d3992a3e10~mv2.png"
 SCHOOL = "https://www.wikidata.org/wiki/Q141274560"
-CSS = "/assets/site.css?v=20261230-jubilee"
+CSS = "/assets/site.css?v=20261230-support"
+DONATE = "https://www.magyariskola.at/donate"
+SUPPORT = {"hu": "Támogassa az iskolát", "de": "Schule unterstützen", "en": "Support the school"}
 JUBILEE = {"hu": "40 éves a Bécsi Magyar Iskola · 1987–2027", "de": "40 Jahre Ungarische Schule in Wien · 1987–2027", "en": "40 years of the Hungarian School in Vienna · 1987–2027"}
 
 
@@ -70,6 +72,7 @@ def check_html(html, lang, is_export):
     assert html.count(f'hreflang="hu" href="{ARTICLE}"') == 1
     assert 'becsi-szelet-title' not in html and 'https://www.becsiszelet.at/' not in html
     if is_export:
+        assert DONATE not in html and "bmi-support-menu" not in html
         assert not re.search(r"<(script|iframe|svg|video)\b", html, re.I)
         assert html.count('src="' + TALTOS_POSTER + '"') == 1
         assert html.count('href="' + LOCALE_URL[lang] + '#taltos-video"') == 2
@@ -83,6 +86,10 @@ def check_html(html, lang, is_export):
         assert html.count("line-height:23px;border:1px solid #522531;border-radius:5px") == 2
     else:
         assert 'class="holiday-issue"' in html and CSS.lstrip("/") in html
+        assert html.count(DONATE) == 1 and html.count('<details class="bmi-support-menu">') == 1
+        assert f"<summary>{SUPPORT[lang]}</summary>" in html
+        assert re.search(r'<div class="bmi-support-panel">[\s\S]*?<a href="' + re.escape(DONATE) + r'">', html)
+        assert '<details class="bmi-support-menu" open' not in html
         assert all(html.count(f'class="{name}"') == 1 for name in (
             "holiday-feature-layout", "holiday-ticket-panel", "holiday-story",
             "holiday-event-layout", "holiday-press",
