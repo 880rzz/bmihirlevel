@@ -1011,6 +1011,8 @@ button:focus-visible {
 }
 .holiday-issue .masthead .brand { margin-bottom: 12px; }
 .holiday-issue .masthead .brand img { width: clamp(64px, 7vw, 80px); }
+.holiday-issue .bmi-jubilee { max-width: 46ch; margin: 0 auto 13px; padding-inline: 8px; color: #164b46; font-size: clamp(14px, 1.7vw, 16px); line-height: 1.45; font-weight: 700; text-wrap: balance; }
+.holiday-issue .bmi-jubilee > span { display: block; color: #435754; font-size: 12px; font-weight: 500; }
 .holiday-issue .holiday-ornament {
   display: flex;
   align-items: center;

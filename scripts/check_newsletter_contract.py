@@ -33,7 +33,8 @@ TALTOS = "https://www.magyariskola.at/event-details/taltos-dob-es-oromzene-janua
 TALTOS_POSTER = "https://static.wixstatic.com/media/b0aee1_c1d43997a27a42f79e7a3f876bc3e38b~mv2.png"
 POSTER = "https://static.wixstatic.com/media/cd3738_62e969d759cf4a52857771d3992a3e10~mv2.png"
 SCHOOL = "https://www.wikidata.org/wiki/Q141274560"
-CSS = "/assets/site.css?v=20261223-2"
+CSS = "/assets/site.css?v=20261230-jubilee"
+JUBILEE = {"hu": "40 éves a Bécsi Magyar Iskola · 1987–2027", "de": "40 Jahre Ungarische Schule in Wien · 1987–2027", "en": "40 years of the Hungarian School in Vienna · 1987–2027"}
 
 
 def check_html(html, lang, is_export):
@@ -44,6 +45,9 @@ def check_html(html, lang, is_export):
     assert f'<link rel="canonical" href="{LOCALE_URL[lang]}">' in html
     for target, url in {**LOCALE_URL, "x-default": BASE}.items():
         assert f'hreflang="{target}" href="{url}"' in html
+    assert html.count('class="bmi-jubilee"') == 1 and JUBILEE[lang] in html
+    assert html.index(JUBILEE[lang]) < html.index("<h1")
+    assert "bmi-jubilee-logo.png" in html
     h1 = re.findall(r"<h1\b[^>]*>(.*?)</h1>", html, re.S)
     assert h1 == [GREETINGS[lang][0]]
     deck = re.search(r'<p class="holiday-deck"[^>]*>(.*?)</p>', html, re.S)
@@ -96,6 +100,9 @@ def check_html(html, lang, is_export):
         assert schema["@type"] == "WebPage" and schema["inLanguage"] == lang
         assert schema["publisher"]["sameAs"] == SCHOOL
         assert schema["url"] == LOCALE_URL[lang]
+        assert schema["publisher"]["foundingDate"] == "1987"
+        assert "1987–2027" in schema["publisher"]["description"] and "1987–2027" in schema["description"]
+        assert schema["publisher"]["logo"]["url"] == BASE + "assets/brand/bmi-jubilee-logo.png"
 
 
 def main():
@@ -112,6 +119,10 @@ def main():
     namespace = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
     urls = [node.text for node in sitemap.findall(f".//{namespace}loc")]
     assert len(urls) == 3 and set(urls) == set(LOCALE_URL.values())
+    route = (ROOT / "koncert-utvonal/index.html").read_text(encoding="utf-8")
+    assert 'name="robots" content="noindex,follow"' in route and JUBILEE["hu"] in route
+    assert "1987–2027" in (ROOT / "llms.txt").read_text(encoding="utf-8")
+    assert (ROOT / "assets/brand/bmi-jubilee-logo.png").stat().st_size < 100000
     print("PASS: active BMI newsletter source contract, three web pages and three Wix exports (6/6).")
 
 
